@@ -33,3 +33,9 @@ sns.heatmap(correlation_sprm_df, annot=True, fmt=".2f", cmap="coolwarm", vmin=-1
 plt.title("Spearman Correlation MAtrix")
 plt.savefig(output_dir / "graphs" / "correlation_heatmap.png", dpi=300, bbox_inches="tight")
 plt.close()
+
+plt.figure(figsize=(10, 8))
+sns.heatmap(correlation_prsn_df, annot=True, fmt=".2f", cmap="coolwarm", vmin=-1, vmax=1)
+plt.title("Pearson Correlation Matrix")
+plt.savefig(output_dir / "graphs" / "correlation_heatmap_prs.png", dpi=300, bbox_inches="tight")
+plt.close()
