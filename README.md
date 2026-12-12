@@ -114,3 +114,32 @@ Running `snakemake --cores 1` additionally generates:
 - `results/pm25_group_summary.csv` & `results/graphs/pm25_by_season.png` — Seasonal and regime-level $\text{PM}_{2.5}$ summary statistics and seasonal boxplots.
 - `results/mannwhitney_tests.csv` — Pairwise seasonal and weather regime Mann-Whitney $U$ statistics, $p$-values, and rank-biserial effect sizes.
 - `results/stratified_correlation.csv` & `results/graphs/stratified_spearman_heatmap.png` — Station- and season-stratified Spearman/Pearson correlations and 4-panel seasonal heatmaps.
+
+## Testing & Verification (`tests/`)
+
+To ensure data integrity, numerical accuracy, and isolated execution without modifying production datasets or `results/` artifacts, a comprehensive unit and integration test suite was implemented using **`pytest`** (`pyproject.toml` configured with `pythonpath = ["."]` and `testpaths = ["tests"]`).
+
+### 1. Test Suite Coverage
+Unit and integration tests were implemented using `pytest` (`tests/test_processing.py`, `tests/test_correlation.py`, `tests/test_hypothesis_tests.py`, and `tests/test_optimization.py`) and verified via `pytest -v`, with all **12/12 tests passing** (`12 passed in 6.30s`).
+
+The test suite comprises **12 test cases** organized into four modules mirroring the `src/` pipeline:
+- **`tests/test_processing.py` (2 tests):** Verifies linear interpolation and boundary `bfill`/`ffill` behavior for numerical sensors (`filling`), categorical wind-direction imputation (`fillstr`), `No` column removal, chronological sorting, and strict station-level isolation (`groupby('station')`) during CSV export.
+- **`tests/test_correlation.py` (1 test):** Validates D'Agostino's $K^2$ normality test flags (`is_normal`), skewness calculations, Spearman/Pearson correlation matrix dimensions and values, and heatmap image generation in an isolated temporary directory (`tmp_path`).
+- **`tests/test_hypothesis_tests.py` (5 tests):** Tests physical clamping and saturation limits of the Magnus-Tetens `relative_humidity` formula, seasonal and cyclical wind feature engineering (`add_features`), descriptive summary statistics (`summarize`), Mann-Whitney $U$ group comparisons and rank-biserial effect sizes (`compare_groups`), zero-variance handling in `safe_corr`, and full end-to-end execution of `main()`.
+- **`tests/test_optimization.py` (4 tests):** Verifies finite-difference hourly derivatives (`rate_of_change`), trapezoidal cumulative exposure integrals (`cumulative_exposure`), regression metrics (`evaluate`, `adjusted_r2`), random vs. chronological model fitting (`fit_season_models`), and constrained `SLSQP` precursor abatement optimization (`solve_abatement`).
+
+### 2. Running the Tests
+Execute the full test suite from the project root directory:
+```bash 
+pytest -v
+```
+
+### 3. File Structure
+
+```text
+├── tests/              # Unit and integration tests (pytest)
+│   ├── test_processing.py       # Tests for data merging, sorting, and station-wise imputation
+│   ├── test_correlation.py      # Tests for normality checks and correlation outputs
+│   ├── test_hypothesis_tests.py # Tests for RH calculation, Mann-Whitney U tests, and stratified correlations
+│   └── test_optimization.py     # Tests for numerical calculus, ML validation splits, and SLSQP optimization
+```
