@@ -19,6 +19,18 @@ cspc-project/
 └── README.md           # Project documentation
 ```
 
+## Team Contributions
+
+| Author | Contributions |
+| --- | --- |
+| Maryam Mahal | Introduction; Data (preprocessing); Methods (normality and correlation); Section 4.1 (Correlations); checked the reference list |
+| Laman Asadova | Methods (opening paragraph, hypothesis tests); Section 4.2 (Seasons versus weather); Discussion (ventilation; humidity, dew point and rain); Reproducibility; abstract (written last); final integrator: compiled the document and counted the pages |
+| Darya Ostroumova | Methods (calculus, regression); Section 4.3 (Rate of change and exposure); Section 4.4 (Regression models); Discussion (how much can weather explain; spatial pattern) |
+| Abdulkhalig Mehtiyev | Methods (weather regimes, abatement optimisation); Section 4.5 (Synoptic weather regimes); Section 4.6 (Abatement optimisation); Discussion (limitations, next steps); Conclusion |
+| Javid Mustafayev | Hypothesis tests and stratified correlations (`hypothesis_tests.py`); numerical calculus, regression models, weather regimes, and abatement optimisation (`optimization.py`); unit tests (`pytest`) |
+| Mirshahin Mirsharifzadeh | Repository setup and dataset; data preprocessing (`processing.py`); normality testing and correlation analysis (`correlation.py`); Snakemake workflow, `environment.yml`, and `README.md` |
+
+
 ## Stage 0: Data Preprocessing Methodology (`src/processing.py`)
 
 To prevent spatial boundary leakage across different monitoring sites and preserve temporal continuity, the following preprocessing pipeline was implemented:
@@ -32,10 +44,10 @@ To prevent spatial boundary leakage across different monitoring sites and preser
 
 ## Setup and Execution
 
-1. **Activate the Conda environment:**
+1. **Create and activate the Conda environment:**
    ```bash
+   conda env create -f environment.yml
    conda activate project
-   ```
 
 2. **Run the workflow via Snakemake:**
    Execute the following command from the project root directory to automate data preprocessing:
@@ -74,7 +86,7 @@ To quantify both short-term pollution buildup/clearance dynamics and long-term p
 - **Cumulative & Seasonal Exposure (`cumulative_trapezoid` & `trapezoid`):** Integrated hourly $\text{PM}_{2.5}$ concentrations over time using the trapezoidal rule (converted from $\mu\text{g}\cdot\text{h}/\text{m}^3$ to $\mu\text{g}\cdot\text{day}/\text{m}^3$ by dividing by 24). Winter seasons were grouped across the December–February boundary (`season_year = year + (month == 12)`) to avoid multi-month integration gaps (`results/pm25_exposure.csv`, `results/graphs/cumulative_exposure.png`).
 
 ### 2. Predictive Modeling & Time-Series Validation Strategy
-Because `PM2.5` exhibits strong right skewness (established in Stage 1), models were trained to predict $\log(1 + \text{PM}_{2.5})$ using gaseous precursors (`SO2`, `NO2`, `CO`, `O3`) and meteorological features (`TEMP`, `PRES`, `DEWP`, `RAIN`, `WSPM`, plus cyclical wind-direction components $\sin\theta, \cos\theta$):
+Because `PM2.5` exhibits strong right skewness (established in Stage 1), models were trained to predict $\log(1 + \text{PM}_{2.5})$ using meteorological features (`TEMP`, `PRES`, `DEWP`, `RAIN`, `WSPM`, plus cyclical wind-direction components $\sin\theta, \cos\theta$):
 - **Model Comparison:** Evaluated **Linear Regression**, **Polynomial Regression (degree 2)**, and **Decision Tree Regressors** (with `max_depth` tuned on a held-out validation fold) using `StandardScaler` fitted strictly on training partitions to prevent data leakage (`results/model_performance.csv`, `results/model_coefficients.csv`).
 - **Random vs. Chronological Hold-Out Validation:** Compared standard random `80/20` splits against chronological splits (`VAL_START = 2015-03-01`, `TEST_START = 2016-03-01`), demonstrating that random splits inflate $R^2$ due to hourly autocorrelation whereas chronological testing measures true out-of-sample generalization across seasons.
 

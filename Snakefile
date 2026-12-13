@@ -23,6 +23,7 @@ rule all:
         "results/stratified_correlation.csv",
         "results/graphs/pm25_by_season.png",
         "results/graphs/stratified_spearman_heatmap.png"
+        "results/graphs/correlation_heatmap_prs.png"
 
 rule preprocess:
     input:
@@ -42,6 +43,7 @@ rule correlation:
         "results/correlation_spearman.csv",
         "results/correlation_pearson.csv",
         "results/graphs/correlation_heatmap.png"
+        "results/graphs/correlation_heatmap_prs.png"
     shell:
         "python {input.script}"
 
