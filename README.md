@@ -27,7 +27,7 @@ cspc-project/
 | Laman Asadova | Methods (opening paragraph, hypothesis tests); Section 4.2 (Seasons versus weather); Discussion (ventilation; humidity, dew point and rain); Reproducibility; abstract (written last); final integrator: compiled the document and counted the pages |
 | Darya Ostroumova | Methods (calculus, regression); Section 4.3 (Rate of change and exposure); Section 4.4 (Regression models); Discussion (how much can weather explain; spatial pattern) |
 | Abdulkhalig Mehtiyev | Methods (weather regimes, abatement optimisation); Section 4.5 (Synoptic weather regimes); Section 4.6 (Abatement optimisation); Discussion (limitations, next steps); Conclusion |
-| Javid Mustafayev | Hypothesis tests and stratified correlations (`hypothesis_tests.py`); numerical calculus, regression models, weather regimes, and abatement optimisation (`optimization.py`); unit tests (`pytest`) |
+| Javid Mustafayev | Hypothesis tests and stratified correlations (`hypothesis_tests.py`); numerical calculus, regression models, weather regimes and abatement optimisation (`optimization.py`); pytest tests and README |
 | Mirshahin Mirsharifzadeh | Repository setup and dataset; data preprocessing (`processing.py`); normality testing and correlation analysis (`correlation.py`); Snakemake workflow and environment file; pytest tests and README |
 
 ## Stage 0: Data Preprocessing Methodology (`src/processing.py`)
