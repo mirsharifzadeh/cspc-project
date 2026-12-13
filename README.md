@@ -47,6 +47,7 @@ To prevent spatial boundary leakage across different monitoring sites and preser
    ```bash
    conda env create -f environment.yml
    conda activate project
+   ```
 
 2. **Run the workflow via Snakemake:**
    Execute the following command from the project root directory to automate data preprocessing:
