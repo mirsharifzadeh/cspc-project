@@ -1,10 +1,6 @@
 [tool.pytest.ini_options]
 pythonpath = ["."]
 testpaths = ["tests"]
-
-[tool.pytest.ini_options]
-pythonpath = ["."]
-testpaths = ["tests"]
 filterwarnings = [
-    "ignore:vert: bool was deprecated:matplotlib.MatplotlibDeprecationWarning",
+    "ignore:vert:matplotlib.MatplotlibDeprecationWarning",
 ]
